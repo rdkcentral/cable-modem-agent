@@ -74,17 +74,6 @@ fi
 log "INFO" "Coming out of RdkbGMock directory"
 cd ..
 
-# fw_download_check.h is provided by miscellaneous-broadband (source/FwDownloadChk)
-log "INFO" "Fetching fw_download_check.h from miscellaneous-broadband..."
-if git clone --depth 1 -b develop "https://github.com/rdkcentral/miscellaneous-broadband.git" /tmp/miscellaneous-broadband && \
-   mkdir -p "$HOME/usr/include/rdkb" && \
-   cp /tmp/miscellaneous-broadband/source/FwDownloadChk/fw_download_check.h "$HOME/usr/include/rdkb/"; then
-    log "INFO" "Copied fw_download_check.h to $HOME/usr/include/rdkb"
-else
-    log "ERROR" "Failed to fetch fw_download_check.h from miscellaneous-broadband"
-    exit 1
-fi
-
 log "INFO" "Start Running UT Script..."
 # Run autogen.sh
 log "INFO" "Running autogen.sh..."
