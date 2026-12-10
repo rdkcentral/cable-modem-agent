@@ -37,8 +37,7 @@ CcspCMAgentDmlTest_gtest_bin_CPPFLAGS = \
     -I${top_srcdir}/source/TR-181/middle_layer_src \
     -I${top_srcdir}/source/TR-181/integration_src.shared \
     -I${top_srcdir}/source/TR-181/include \
-    -I${top_srcdir}/source/Custom \
-    -I${top_srcdir}/source/test/CcspCMAgentDmlTest
+    -I${top_srcdir}/source/Custom
 
 CcspCMAgentDmlTest_gtest_bin_CPPFLAGS += \
     -DRBUS_BUILD_FLAG_ENABLE \
