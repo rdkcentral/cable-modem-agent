@@ -6533,10 +6533,6 @@ TEST_F(CcspCMAgentXCiscoComCableModemDmlFirstTestFixture, X_CISCO_COM_CableModem
         .Times(1)
         .WillOnce(Return(EOK));
 
-    EXPECT_CALL(*g_cmHALMock, docsis_getCMStatus(_))
-        .Times(1)
-        .WillOnce(Return(0));
-
     EXPECT_EQ(X_CISCO_COM_CableModem_SetParamStringValue(nullptr, const_cast<char*>(ParamName), pString), TRUE);
 
     EXPECT_STREQ(pWanCfg->wanInstanceNumber, pString);

@@ -75,6 +75,30 @@ log "INFO" "Coming out of RdkbGMock directory"
 cd ..
 
 log "INFO" "Start Running UT Script..."
+# Install header dependencies declared in cov_docker_script/component_config.json
+log "INFO" "Installing header dependencies from cov_docker_script/component_config.json..."
+if ! python3 - "cov_docker_script/component_config.json" <<'EOF'
+import json, os, shutil, subprocess, sys, tempfile
+cfg = json.load(open(sys.argv[1]))
+for dep in cfg.get("dependencies", {}).get("repos", []):
+    if dep.get("name") != "miscellaneous-broadband":
+        continue
+    tmp = tempfile.mkdtemp()
+    subprocess.check_call(["git", "clone", "--depth", "1", "-b", dep["branch"], dep["repo"], tmp])
+    for hp in dep.get("header_paths", []):
+        src = os.path.join(tmp, hp["source"])
+        dst = os.path.expandvars(hp["destination"])
+        os.makedirs(dst, exist_ok=True)
+        for f in os.listdir(src):
+            if f.endswith(".h"):
+                shutil.copy(os.path.join(src, f), dst)
+    shutil.rmtree(tmp)
+EOF
+then
+    log "ERROR" "Failed to install header dependencies from component_config.json"
+    exit 1
+fi
+
 # Run autogen.sh
 log "INFO" "Running autogen.sh..."
 if ./autogen.sh; then

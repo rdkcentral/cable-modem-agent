@@ -83,7 +83,8 @@
         "branch": "main",
         "header_paths": [
           { "source": "source/TimeConv", "destination": "$HOME/usr/include/rdkb" },
-	  { "source": "source/FwDownloadChk", "destination": "$HOME/usr/include/rdkb" }
+	  { "source": "source/FwDownloadChk", "destination": "$HOME/usr/include/rdkb" },
+	  { "source": "source/FwDownloadChk", "destination": "$HOME/usr/include" }
         ],
         "build": {
           "type": "commands",

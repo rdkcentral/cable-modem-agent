@@ -45,7 +45,8 @@ CcspCMAgentDmlTest_gtest_bin_CPPFLAGS += \
     -DWAN_FAILOVER_SUPPORTED \
     -DFEATURE_RDKB_WAN_MANAGER \
     -D_CM_HIGHSPLIT_SUPPORTED_ \
-    -DCORE_NET_LIB
+    -DCORE_NET_LIB \
+    -DUNIT_TEST_DOCKER_SUPPORT
 
 CcspCMAgentDmlTest_gtest_bin_SOURCES = \
     CcspCMAgentMock.cpp \
