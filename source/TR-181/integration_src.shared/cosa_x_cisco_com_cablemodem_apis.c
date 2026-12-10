@@ -659,7 +659,13 @@ CosaDmlCMWanMonitorPhyStatusAndNotify(void *arg)
 {
     pthread_t CmPhyMonitorThreadId;
     PCOSA_DATAMODEL_CABLEMODEM      pMyObject = (PCOSA_DATAMODEL_CABLEMODEM)arg;
+#ifndef UNIT_TEST_DOCKER_SUPPORT
     pthread_create(&CmPhyMonitorThreadId, NULL, &ThreadMonitorPhyStatusAndNotify, pMyObject);
+#else
+    /* Avoid a detached thread outliving the gtest data/mocks */
+    UNREFERENCED_PARAMETER(CmPhyMonitorThreadId);
+    UNREFERENCED_PARAMETER(pMyObject);
+#endif
     return ANSC_STATUS_SUCCESS;
 }
 
@@ -668,7 +674,13 @@ CosaDmlCMWanMonitorOperStatusAndNotify(void *arg)
 {
     pthread_t CmOperMonitorThreadId;
     PCOSA_DATAMODEL_CABLEMODEM      pMyObject = (PCOSA_DATAMODEL_CABLEMODEM)arg;
+#ifndef UNIT_TEST_DOCKER_SUPPORT
     pthread_create(&CmOperMonitorThreadId, NULL, &ThreadMonitorOperStatusAndNotify, pMyObject);
+#else
+    /* Avoid a detached thread outliving the gtest data/mocks */
+    UNREFERENCED_PARAMETER(CmOperMonitorThreadId);
+    UNREFERENCED_PARAMETER(pMyObject);
+#endif
     return ANSC_STATUS_SUCCESS;
 }
 
@@ -676,7 +688,13 @@ ANSC_STATUS CosaDmlCMUpdateInformMsgToWanMgr(void *arg)
 {
     pthread_t CmInformMsgThreadId;
     PCOSA_DATAMODEL_CABLEMODEM      pMyObject = (PCOSA_DATAMODEL_CABLEMODEM)arg;
+#ifndef UNIT_TEST_DOCKER_SUPPORT
     pthread_create(&CmInformMsgThreadId, NULL, &ThreadUpdateInformMsg, pMyObject);
+#else
+    /* Avoid a detached thread outliving the gtest data/mocks */
+    UNREFERENCED_PARAMETER(CmInformMsgThreadId);
+    UNREFERENCED_PARAMETER(pMyObject);
+#endif
     return ANSC_STATUS_SUCCESS;
 }
 
