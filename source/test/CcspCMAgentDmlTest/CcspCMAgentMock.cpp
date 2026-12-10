@@ -19,6 +19,10 @@
 
 #include "CcspCMAgentMock.h"
 
+extern "C" {
+#include "fw_download_check.h"
+}
+
 SyscfgMock *g_syscfgMock = NULL;
 SecureWrapperMock *g_securewrapperMock = NULL;
 msgpackMock *g_msgpackMock = NULL;
@@ -44,3 +48,8 @@ LibnetMock *g_libnetMock = NULL;
 ANSC_HANDLE g_MessageBusHandle_Irep = NULL;
 char  g_SubSysPrefix_Irep[32] = {0};
 ANSC_HANDLE bus_handle = NULL;
+
+extern "C" int can_proceed_fw_download(void)
+{
+    return FW_DWNLD_MEMCHK_SUCCEED;
+}
